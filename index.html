@@ -1,0 +1,782 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sfko Friseur 2 - Premium Friseursalon München-Bogenhausen</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            line-height: 1.6;
+            color: #2D2D2D;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Playfair Display', serif;
+        }
+
+        nav {
+            position: fixed;
+            top: 0;
+            width: 100%;
+            background: rgba(26, 26, 46, 0.95);
+            backdrop-filter: blur(10px);
+            z-index: 1000;
+            padding: 1rem 0;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #C9A96E;
+            text-decoration: none;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav ul li a {
+            color: #FFFFFF;
+            text-decoration: none;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        nav ul li a:hover {
+            color: #C9A96E;
+        }
+
+        .hero {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #1A1A2E 0%, #2D2D3D 50%, #1A1A2E 100%);
+            position: relative;
+            overflow: hidden;
+            padding: 2rem;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: radial-gradient(circle at 20% 50%, rgba(201, 169, 110, 0.1) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(201, 169, 110, 0.08) 0%, transparent 50%);
+        }
+
+        .hero-content {
+            text-align: center;
+            color: #FFFFFF;
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        .hero h1 {
+            font-size: 5rem;
+            margin-bottom: 1.5rem;
+            font-weight: 700;
+            line-height: 1.1;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.4rem;
+            margin-bottom: 2.5rem;
+            color: #E0E0E0;
+            font-weight: 300;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 1rem 2.5rem;
+            font-size: 1.1rem;
+            font-weight: 600;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s ease;
+            display: inline-block;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #C9A96E 0%, #B89858 100%);
+            color: #1A1A2E;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(201, 169, 110, 0.4);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            color: #FFFFFF;
+            border: 2px solid #C9A96E;
+        }
+
+        .btn-secondary:hover {
+            background: rgba(201, 169, 110, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .section {
+            padding: 6rem 2rem;
+        }
+
+        .section-alt {
+            background: #F8F8F8;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #1A1A2E;
+        }
+
+        .section-subtitle {
+            text-align: center;
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 4rem;
+            max-width: 700px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .about-content h2 {
+            font-size: 2.5rem;
+            margin-bottom: 1.5rem;
+            color: #1A1A2E;
+        }
+
+        .about-content p {
+            font-size: 1.1rem;
+            margin-bottom: 1.5rem;
+            color: #555;
+            line-height: 1.8;
+        }
+
+        .about-features {
+            margin-top: 2rem;
+        }
+
+        .feature-item {
+            display: flex;
+            align-items: center;
+            margin-bottom: 1rem;
+            font-size: 1.05rem;
+            color: #2D2D2D;
+        }
+
+        .feature-item::before {
+            content: '✓';
+            color: #C9A96E;
+            font-size: 1.5rem;
+            font-weight: bold;
+            margin-right: 1rem;
+        }
+
+        .about-image {
+            height: 500px;
+            background: linear-gradient(135deg, #C9A96E 0%, #B89858 100%);
+            border-radius: 20px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .about-image::before {
+            content: '✂';
+            position: absolute;
+            font-size: 15rem;
+            color: rgba(255,255,255,0.1);
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            gap: 2.5rem;
+            margin-top: 3rem;
+        }
+
+        .service-card {
+            background: #FFFFFF;
+            padding: 3rem 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: all 0.3s ease;
+            border-top: 4px solid #C9A96E;
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 35px rgba(0,0,0,0.15);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #1A1A2E;
+        }
+
+        .service-card p {
+            color: #666;
+            font-size: 1.05rem;
+            line-height: 1.7;
+        }
+
+        .why-us {
+            background: linear-gradient(135deg, #1A1A2E 0%, #2D2D3D 100%);
+            color: #FFFFFF;
+        }
+
+        .why-us .section-title,
+        .why-us .section-subtitle {
+            color: #FFFFFF;
+        }
+
+        .why-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+
+        .why-item {
+            text-align: center;
+            padding: 2rem;
+        }
+
+        .why-icon {
+            font-size: 3.5rem;
+            margin-bottom: 1.5rem;
+            color: #C9A96E;
+        }
+
+        .why-item h3 {
+            font-size: 1.6rem;
+            margin-bottom: 1rem;
+            color: #C9A96E;
+        }
+
+        .why-item p {
+            color: #E0E0E0;
+            font-size: 1.05rem;
+        }
+
+        .contact {
+            background: #1A1A2E;
+            color: #FFFFFF;
+        }
+
+        .contact .section-title,
+        .contact .section-subtitle {
+            color: #FFFFFF;
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            margin-top: 3rem;
+        }
+
+        .contact-form {
+            background: rgba(255,255,255,0.05);
+            padding: 2.5rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #C9A96E;
+            font-weight: 500;
+        }
+
+        .form-group input,
+        .form-group textarea {
+            width: 100%;
+            padding: 1rem;
+            border: 1px solid rgba(201, 169, 110, 0.3);
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: #FFFFFF;
+            font-family: 'Poppins', sans-serif;
+            font-size: 1rem;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            border-color: #C9A96E;
+            background: rgba(255,255,255,0.15);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 150px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .info-item {
+            display: flex;
+            align-items: start;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .info-item:hover {
+            background: rgba(255,255,255,0.1);
+        }
+
+        .info-icon {
+            font-size: 2rem;
+            color: #C9A96E;
+        }
+
+        .info-content h3 {
+            font-size: 1.3rem;
+            margin-bottom: 0.5rem;
+            color: #C9A96E;
+        }
+
+        .info-content p {
+            color: #E0E0E0;
+            font-size: 1.05rem;
+        }
+
+        .info-content a {
+            color: #E0E0E0;
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .info-content a:hover {
+            color: #C9A96E;
+        }
+
+        footer {
+            background: #0D0D1A;
+            color: #E0E0E0;
+            padding: 4rem 2rem 2rem;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 0 auto 3rem;
+        }
+
+        .footer-col h4 {
+            color: #C9A96E;
+            font-size: 1.4rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .footer-col p,
+        .footer-col a {
+            color: #B0B0B0;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.8rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-col a:hover {
+            color: #C9A96E;
+        }
+
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            border-top: 1px solid rgba(201, 169, 110, 0.2);
+            color: #888;
+            font-size: 0.95rem;
+        }
+
+        .legal-section {
+            padding: 6rem 2rem;
+            background: #F8F8F8;
+        }
+
+        .legal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #FFFFFF;
+            padding: 3rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 25px rgba(0,0,0,0.1);
+        }
+
+        .legal-content h2 {
+            color: #1A1A2E;
+            font-size: 2.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .legal-content h3 {
+            color: #1A1A2E;
+            font-size: 1.6rem;
+            margin-top: 2rem;
+            margin-bottom: 1rem;
+        }
+
+        .legal-content p {
+            color: #555;
+            font-size: 1.05rem;
+            line-height: 1.8;
+            margin-bottom: 1rem;
+        }
+
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            nav ul li a {
+                font-size: 0.85rem;
+            }
+
+            .hero h1 {
+                font-size: 3rem;
+            }
+
+            .hero p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .about-grid,
+            .contact-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+
+            .services-grid,
+            .why-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-buttons {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                text-align: center;
+            }
+        }
+    </style>
+</head>
+<body>
+    <nav>
+        <div class="container">
+            <a href="#" class="logo">Sfko Friseur 2</a>
+            <ul>
+                <li><a href="#home">Start</a></li>
+                <li><a href="#ueber-uns">Über uns</a></li>
+                <li><a href="#leistungen">Leistungen</a></li>
+                <li><a href="#kontakt">Kontakt</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <section id="home" class="hero">
+        <div class="hero-content">
+            <h1>Exzellente Friseurkunst in München</h1>
+            <p>Premium Styling, professionelle Colorationen und exklusive Bartpflege in Bogenhausen</p>
+            <div class="hero-buttons">
+                <a href="#kontakt" class="btn btn-primary">Termin vereinbaren</a>
+                <a href="#leistungen" class="btn btn-secondary">Unsere Leistungen</a>
+            </div>
+        </div>
+    </section>
+
+    <section id="ueber-uns" class="section">
+        <div class="container">
+            <div class="about-grid">
+                <div class="about-content">
+                    <h2>Willkommen bei Sfko Friseur 2</h2>
+                    <p>Im Herzen von München-Bogenhausen an der Einsteinstraße erwartet Sie unser moderner Premium-Salon. Wir verbinden jahrelange Erfahrung mit den neuesten Trends der Friseurkunst.</p>
+                    <p>Unser erfahrenes Team legt höchsten Wert auf individuelle Beratung und erstklassige Ergebnisse. In entspannter, exklusiver Atmosphäre verwandeln wir Ihre Vorstellungen in perfekte Realität.</p>
+                    <div class="about-features">
+                        <div class="feature-item">Professionelle Haarschnitte für Damen & Herren</div>
+                        <div class="feature-item">Modernste Colorations-Techniken</div>
+                        <div class="feature-item">Gepflegte Premium Bartpflege</div>
+                        <div class="feature-item">Individuelle Typberatung</div>
+                        <div class="feature-item">Entspannte, exklusive Atmosphäre</div>
+                    </div>
+                </div>
+                <div class="about-image"></div>
+            </div>
+        </div>
+    </section>
+
+    <section id="leistungen" class="section section-alt">
+        <div class="container">
+            <h2 class="section-title">Unsere Leistungen</h2>
+            <p class="section-subtitle">Professionelle Haarpflege und Styling auf höchstem Niveau</p>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon">💇‍♀️</div>
+                    <h3>Damenhaarschnitte</h3>
+                    <p>Von klassisch elegant bis trendig modern – wir kreieren den perfekten Look für Ihren Typ mit präzisen Schnitten und professioneller Beratung.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💇‍♂️</div>
+                    <h3>Herrenhaarschnitte</h3>
+                    <p>Stilvolle Herrenschnitte mit Präzision und Expertise. Von Business-Look bis trendigem Style – immer perfekt gestylt.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🎨</div>
+                    <h3>Colorationen</h3>
+                    <p>Professionelle Färbetechniken mit Premium-Produkten. Ob Highlights, Balayage oder komplette Farbveränderung – für natürliche, strahlende Ergebnisse.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">✂️</div>
+                    <h3>Styling & Föhnen</h3>
+                    <p>Perfektes Styling für jeden Anlass. Ob Alltags-Look oder besondere Veranstaltung – wir setzen Ihre Frisur perfekt in Szene.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">🧔</div>
+                    <h3>Bartpflege</h3>
+                    <p>Professionelle Bartpflege und -styling für den modernen Mann. Konturenschnitt, Rasur und Pflege mit hochwertigen Produkten.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon">💆</div>
+                    <h3>Haarpflege</h3>
+                    <p>Intensive Pflegebehandlungen für gesundes, glänzendes Haar. Mit Premium-Produkten für optimale Ergebnisse.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section why-us">
+        <div class="container">
+            <h2 class="section-title">Warum Sfko Friseur 2?</h2>
+            <p class="section-subtitle">Ihr Premium-Salon in München-Bogenhausen</p>
+            <div class="why-grid">
+                <div class="why-item">
+                    <div class="why-icon">⭐</div>
+                    <h3>Erfahrenes Team</h3>
+                    <p>Unsere Stylisten verfügen über jahrelange Erfahrung und bilden sich kontinuierlich weiter, um Ihnen stets die neuesten Trends zu bieten.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">💎</div>
+                    <h3>Premium Qualität</h3>
+                    <p>Wir arbeiten ausschließlich mit hochwertigen Produkten und modernsten Techniken für erstklassige Ergebnisse.</p>
+                </div>
+                <div class="why-item">
+                    <div class="why-icon">🎯</div>
+                    <h3>Individuelle Beratung</h3>
+                    <p>Jeder Kunde ist einzigartig. Wir nehmen uns Zeit für persönliche Beratung und finden gemeinsam Ihren perfekten Look.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="kontakt" class="section contact">
+        <div class="container">
+            <h2 class="section-title">Kontakt & Termin</h2>
+            <p class="section-subtitle">Besuchen Sie uns oder vereinbaren Sie einen Termin</p>
+            <div class="contact-grid">
+                <div class="contact-form">
+                    <form>
+                        <div class="form-group">
+                            <label>Name</label>
+                            <input type="text" required>
+                        </div>
+                        <div class="form-group">
+                            <label>E-Mail</label>
+                            <input type="email" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Telefon</label>
+                            <input type="tel">
+                        </div>
+                        <div class="form-group">
+                            <label>Nachricht</label>
+                            <textarea required></textarea>
+                        </div>
+                        <button type="submit" class="btn btn-primary" style="width: 100%; border: none; cursor: pointer;">Nachricht senden</button>
+                    </form>
+                </div>
+                <div class="contact-info">
+                    <div class="info-item">
+                        <div class="info-icon">📍</div>
+                        <div class="info-content">
+                            <h3>Adresse</h3>
+                            <p>Einsteinstraße 100<br>81675 München<br>Bogenhausen</p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">📞</div>
+                        <div class="info-content">
+                            <h3>Telefon</h3>
+                            <p><a href="tel:08989067597">089 89067597</a></p>
+                        </div>
+                    </div>
+                    <div class="info-item">
+                        <div class="info-icon">🕐</div>
+                        <div class="info-content">
+                            <h3>Öffnungszeiten</h3>
+                            <p>Mo-Fr: 9:00 - 19:00 Uhr<br>Sa: 9:00 - 16:00 Uhr<br>So: Geschlossen</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="impressum" class="legal-section">
+        <div class="legal-content">
+            <h2>Impressum</h2>
+            <h3>Angaben gemäß § 5 TMG</h3>
+            <p>
+                <strong>Sfko Friseur 2</strong><br>
+                Einsteinstraße 100<br>
+                81675 München
+            </p>
+            <h3>Kontakt</h3>
+            <p>
+                Telefon: 089 89067597<br>
+                E-Mail: info@sfko-friseur2.de
+            </p>
+            <h3>Umsatzsteuer-ID</h3>
+            <p>
+                Umsatzsteuer-Identifikationsnummer gemäß §27 a Umsatzsteuergesetz:<br>
+                DE123456789
+            </p>
+            <h3>Berufsbezeichnung und berufsrechtliche Regelungen</h3>
+            <p>
+                Berufsbezeichnung: Friseur<br>
+                Zuständige Kammer: Handwerkskammer für München und Oberbayern<br>
+                Verliehen durch: Bundesrepublik Deutschland
+            </p>
+            <h3>Verantwortlich für den Inhalt nach § 55 Abs. 2 RStV</h3>
+            <p>
+                Sfko Friseur 2<br>
+                Einsteinstraße 100<br>
+                81675 München
+            </p>
+            <h3>EU-Streitschlichtung</h3>
+            <p>
+                Die Europäische Kommission stellt eine Plattform zur Online-Streitbeilegung (OS) bereit: 
+                <a href="https://ec.europa.eu/consumers/odr" target="_blank" style="color: #C9A96E;">https://ec.europa.eu/consumers/odr</a><br>
+                Unsere E-Mail-Adresse finden Sie oben im Impressum.
+            </p>
+            <h3>Verbraucher­streit­beilegung/Universal­schlichtungs­stelle</h3>
+            <p>
+                Wir sind nicht bereit oder verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.
+            </p>
+            <h3>Haftung für Inhalte</h3>
+            <p>
+                Als Diensteanbieter sind wir gemäß § 7 Abs.1 TMG für eigene Inhalte auf diesen Seiten nach den allgemeinen Gesetzen verantwortlich. 
+                Nach §§ 8 bis 10 TMG sind wir als Diensteanbieter jedoch nicht verpflichtet, übermittelte oder gespeicherte fremde Informationen zu 
+                überwachen oder nach Umständen zu forschen, die auf eine rechtswidrige Tätigkeit hinweisen.
+            </p>
+            <h3>Haftung für Links</h3>
+            <p>
+                Unser Angebot enthält Links zu externen Websites Dritter, auf deren Inhalte wir keinen Einfluss haben. Deshalb können wir für diese 
+                fremden Inhalte auch keine Gewähr übernehmen. Für die Inhalte der verlinkten Seiten ist stets der jeweilige Anbieter oder Betreiber 
+                der Seiten verantwortlich.
+            </p>
+            <h3>Urheberrecht</h3>
+            <p>
+                Die durch die Seitenbetreiber erstellten Inhalte und Werke auf diesen Seiten unterliegen dem deutschen Urheberrecht. Die Vervielfältigung, 
+                Bearbeitung, Verbreitung und jede Art der Verwertung außerhalb der Grenzen des Urheberrechtes bedürfen der schriftlichen Zustimmung des 
+                jeweiligen Autors bzw. Erstellers.
+            </p>
+        </div>
+    </section>
+
+    <section id="datenschutz" class="legal-section" style="background: #FFFFFF;">
+        <div class="legal-content">
+            <h2>Datenschutzerklärung</h2>
+            <h3>1. Datenschutz auf einen Blick</h3>
+            <h4>Allgemeine Hinweise</h4>
+            <p>
+                Die folgenden Hinweise geben einen einfachen Überblick darüber, was mit Ihren personenbezogenen Daten passiert, wenn Sie diese Website besuchen. 
+                Personenbezogene Daten sind alle Daten, mit denen Sie persönlich identifiziert werden können. Ausführliche Informationen zum Thema Datenschutz 
+                entnehmen Sie unserer unter diesem Text aufgeführten Datenschutzerklär
